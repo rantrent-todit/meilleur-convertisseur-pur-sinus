@@ -55,7 +55,7 @@ function getBrandName(title: string, id: string): string {
 const produitsScored = rawProduits.map(p => {
 	let score = 0;
 	const title = p.data.titre;
-	const brand = getBrandName(title, p.id);
+	const brand = p.data.marque || getBrandName(title, p.id);
 	const isTier1 = tier1Brands.some(b => title.toLowerCase().includes(b.toLowerCase()) || p.id.toLowerCase().includes(b.toLowerCase()));
 	const isBranded = brand !== 'Générique';
 	

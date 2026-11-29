@@ -6,6 +6,7 @@ const produits = defineCollection({
   schema: z.object({
     titre: z.string(),
     titre_h1: z.string().optional(),
+    marque: z.string().optional(),
     description_courte: z.string(),
     description_longue: z.string(),
     image_url: z.string(),
