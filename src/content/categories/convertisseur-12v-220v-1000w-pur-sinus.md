@@ -1,7 +1,7 @@
 ---
-titre_seo: "Convertisseur Pur Sinus 1000W 12V 220V : Comparatif et Guide"
-titre_h1: "Comparatif des Meilleurs Convertisseurs Pur Sinus 1000W 12V"
-description_seo: "Sélection des meilleurs convertisseurs pur sinus 1000W 12V 220V. Le format compact idéal pour charger ordinateurs, vélos électriques et petit électroménager."
+titre_seo: "Comparatif Convertisseur Pur Sinus 1000W 12V 220V : Comparatif et Guide"
+titre_h1: "Comparatif : Convertisseurs Pur Sinus 1000W 12V"
+description_seo: "Sélection des sélectionnés convertisseurs pur sinus 1000W 12V 220V. Le format compact idéal pour charger ordinateurs, vélos électriques et petit électroménager."
 faq:
   - question: "Que peut-on faire fonctionner avec un convertisseur 1000W pur sinus ?"
     reponse: "Un convertisseur 1000W (crête 2000W) alimente parfaitement tous les chargeurs multimédias (PC portable, téléphones, drones, appareils photo), un réfrigérateur à compression de camping-car (45W à 65W avec pic de démarrage de 400W), des téléviseurs, des ventilateurs, une petite glacière électrique, un chargeur de vélo électrique (150W à 250W) et du petit outillage de moins de 800W."
@@ -16,7 +16,7 @@ faq:
 texte_presentation: "Le convertisseur 12V 220V pur sinus 1000W est le format le plus équilibré et le plus populaire pour les vans aménagés, le camping et les petites installations solaires."
 ---
 
-## Présentation et Enjeux : Comparatif des Meilleurs Convertisseurs Pur Sinus 1000W 12V
+## Présentation et Enjeux : Comparatif Convertisseurs Pur Sinus 1000W 12V
 Le convertisseur 12V 220V pur sinus de 1000 Watts (avec réserve de crête à 2000 Watts) s'impose comme le format roi du nomadisme et du bricolage mobile. Compact, léger, abordable et facile à installer, il offre une réserve de puissance suffisante pour alimenter 90% des équipements du quotidien tout en restant parfaitement raisonnable quant aux contraintes de câblage et d'encombrement.
 
 ## Principes Électrotechniques et Fonctionnement

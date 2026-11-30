@@ -1,7 +1,7 @@
 ---
-titre_seo: "Convertisseur 24V 220V Pur Sinus : Comparatif Poids Lourds & Solaire"
-titre_h1: "Comparatif des Meilleurs Convertisseurs 24V 220V Pur Sinus"
-description_seo: "Sélection des meilleurs convertisseurs pur sinus 24V 220V. Rendement supérieur, division par 2 de l’ampérage pour camions et chalets solaires."
+titre_seo: "Comparatif Convertisseur 24V 220V Pur Sinus : Comparatif Poids Lourds & Solaire"
+titre_h1: "Comparatif : Convertisseurs 24V 220V Pur Sinus"
+description_seo: "Sélection des sélectionnés convertisseurs pur sinus 24V 220V. Rendement supérieur, division par 2 de l’ampérage pour camions et chalets solaires."
 faq:
   - question: "Pourquoi choisir une installation en 24V plutôt qu'en 12V ?"
     reponse: "À puissance égale en Watts, doubler la tension de 12V à 24V divise instantanément l'intensité du courant par deux (P = U × I). Un onduleur de 2000W ne tire que 90A en 24V contre 185A en 12V. Cela permet d'utiliser des câbles deux fois plus fins, de diviser par quatre les pertes par effet Joule (Pertes = R × I²) et d'améliorer le rendement global de l'installation."
@@ -16,7 +16,7 @@ faq:
 texte_presentation: "Le convertisseur 24V 220V pur sinus est la solution d’excellence pour les camions, autocars, bateaux et installations solaires exigeant un rendement maximal."
 ---
 
-## Présentation et Enjeux : Comparatif des Meilleurs Convertisseurs 24V 220V Pur Sinus
+## Présentation et Enjeux : Comparatif Convertisseurs 24V 220V Pur Sinus
 Le passage à une tension de stockage de 24 Volts constitue le saut qualitatif majeur pour toute installation électrique puissante. Utilisé dans le secteur du transport routier (camions, tracteurs routiers, bus), sur les grandes unités marines et au cœur des installations solaires photovoltaïques en site isolé, le convertisseur 24V 220V pur sinus apporte une efficacité énergétique et une sécurité thermique incomparables.
 
 En divisant l'intensité par deux par rapport au 12V pour une même puissance restituée, il élimine les surchauffes de câbles et garantit une stabilité de tension remarquable.

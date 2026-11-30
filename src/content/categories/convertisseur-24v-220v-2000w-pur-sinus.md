@@ -1,7 +1,7 @@
 ---
-titre_seo: "Convertisseur 24V 220V 2000W Pur Sinus : Comparatif et Tests"
-titre_h1: "Top Convertisseurs Pur Sinus 2000W 24V vers 220V"
-description_seo: "Sélection des meilleurs convertisseurs pur sinus 2000W 24V 220V. Le calibre parfait pour camion aménagé, bateau et système solaire autonome."
+titre_seo: "Comparatif Convertisseur 24V 220V 2000W Pur Sinus : Comparatif et Tests"
+titre_h1: "Comparatif : Top Convertisseurs Pur Sinus 2000W 24V vers 220V"
+description_seo: "Sélection des sélectionnés convertisseurs pur sinus 2000W 24V 220V. Le calibre parfait pour camion aménagé, bateau et système solaire autonome."
 faq:
   - question: "Pourquoi le 24V 2000W est-il plus performant que le 12V 2000W ?"
     reponse: "Le modèle 24V ne demande qu'environ 92A contre 185A pour son équivalent 12V. La dissipation thermique dans les câbles et l'onduleur est divisée par 4, ce qui garantit un meilleur rendement, moins de bruit de ventilation et une installation électrique beaucoup plus légère."

@@ -1,6 +1,6 @@
 ---
-titre_seo: "Convertisseur 24V 220V 6000W Pur Sinus : Puissance Industrielle"
-titre_h1: "Guide et Comparatif : Convertisseur 24V 220V 6000W Pur Sinus"
+titre_seo: "Comparatif Convertisseur 24V 220V 6000W Pur Sinus : Puissance Industrielle"
+titre_h1: "Comparatif : Guide et Comparatif : Convertisseur 24V 220V 6000W Pur Sinus"
 description_seo: "Comparatif des convertisseurs 24V 220V pur sinus 6000W (crête 12000W). Puissance industrielle pour chantiers, food-trucks et grandes installations solaires."
 faq:
   - question: "Quelle intensité tire un convertisseur 6000W en 24V ?"

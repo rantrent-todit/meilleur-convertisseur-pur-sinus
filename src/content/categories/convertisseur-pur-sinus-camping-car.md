@@ -1,7 +1,7 @@
 ---
-titre_seo: "Convertisseur Camping-Car Pur Sinus : Comparatif & Avis"
-titre_h1: "Comparatif des Meilleurs Convertisseurs Camping-Car Pur Sinus"
-description_seo: "Guide et comparatif des meilleurs convertisseurs pur sinus pour camping-car. Alimentez vos équipements 230V sur batterie de cellule en toute autonomie."
+titre_seo: "Comparatif Convertisseur Camping-Car Pur Sinus : Comparatif & Avis"
+titre_h1: "Comparatif : Convertisseurs Camping-Car Pur Sinus"
+description_seo: "Guide et comparatif des sélectionnés convertisseurs pur sinus pour camping-car. Alimentez vos équipements 230V sur batterie de cellule en toute autonomie."
 faq:
   - question: "Quelle puissance de convertisseur choisir pour un camping-car ?"
     reponse: "Pour un usage polyvalent à bord d'un camping-car (recharge d'ordinateurs, vélos électriques, téléviseur, petit outillage), un convertisseur de 1000W à 1500W représente le meilleur équilibre. Pour utiliser une cafetière expresso à dosettes (1250W à 1500W), un four micro-ondes ou un sèche-cheveux, prévoyez un modèle de 1500W à 2000W couplé à une batterie de cellule d'au moins 100Ah à 150Ah en lithium LiFePO4."

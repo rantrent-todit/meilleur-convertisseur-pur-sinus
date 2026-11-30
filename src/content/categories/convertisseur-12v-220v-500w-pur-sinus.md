@@ -1,6 +1,6 @@
 ---
-titre_seo: "Convertisseur Pur Sinus 500W 12V 220V : Compact et Silencieux"
-titre_h1: "Meilleurs Convertisseurs Pur Sinus 500W 12V 220V"
+titre_seo: "Comparatif Convertisseur Pur Sinus 500W 12V 220V : Compact et Silencieux"
+titre_h1: "Comparatif : Convertisseurs Pur Sinus 500W 12V 220V"
 description_seo: "Guide d’achat des convertisseurs pur sinus 500W 12V 220V. Faible consommation à vide, format miniature et silence absolu pour van et bateau."
 faq:
   - question: "Quels appareils peut-on brancher sur un convertisseur 500W ?"

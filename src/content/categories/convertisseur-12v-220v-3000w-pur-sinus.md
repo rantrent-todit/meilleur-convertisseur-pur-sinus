@@ -1,6 +1,6 @@
 ---
-titre_seo: "Convertisseur Pur Sinus 3000W 12V 220V : Puissance & Comparatif"
-titre_h1: "Meilleurs Convertisseurs Pur Sinus 3000W 12V vers 220V"
+titre_seo: "Comparatif Convertisseur Pur Sinus 3000W 12V 220V : Puissance & Comparatif"
+titre_h1: "Comparatif : Convertisseurs Pur Sinus 3000W 12V vers 220V"
 description_seo: "Comparatif des convertisseurs 12V 220V pur sinus 3000W (crête 6000W). Haute puissance pour ateliers nomades, chantiers et autonomie solaire."
 faq:
   - question: "Quelle batterie est nécessaire pour un convertisseur 3000W 12V ?"

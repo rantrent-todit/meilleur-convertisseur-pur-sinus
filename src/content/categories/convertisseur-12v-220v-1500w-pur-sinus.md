@@ -1,6 +1,6 @@
 ---
-titre_seo: "Convertisseur 12V 220V 1500W Pur Sinus : Guide et Comparatif"
-titre_h1: "Guide et Comparatif : Convertisseur 12V 220V 1500W Pur Sinus"
+titre_seo: "Comparatif Convertisseur 12V 220V 1500W Pur Sinus : Guide et Comparatif"
+titre_h1: "Comparatif : Guide et Comparatif : Convertisseur 12V 220V 1500W Pur Sinus"
 description_seo: "Comparatif des convertisseurs 12V 220V pur sinus 1500W (crête 3000W). Le compromis idéal pour cafetière, micro-ondes et autonomie en fourgon."
 faq:
   - question: "Une cafetière expresso fonctionne-t-elle sur un convertisseur 1500W ?"

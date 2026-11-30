@@ -1,7 +1,7 @@
 ---
-titre_seo: "Convertisseur Pur Sinus 2000W 12V 220V : Comparatif et Tests"
+titre_seo: "Comparatif Convertisseur Pur Sinus 2000W 12V 220V : Comparatif et Tests"
 titre_h1: "Comparatif des Convertisseurs Pur Sinus 2000W 12V vers 220V"
-description_seo: "Comparatif des meilleurs convertisseurs pur sinus 2000W 12V 220V. Rendement, appareils compatibles, câblage et choix de batterie adapté."
+description_seo: "Comparatif des sélectionnés convertisseurs pur sinus 2000W 12V 220V. Rendement, appareils compatibles, câblage et choix de batterie adapté."
 faq:
   - question: "Quels appareils peut-on faire fonctionner avec un convertisseur 2000W ?"
     reponse: "Un onduleur 2000W pur sinus peut alimenter une cafetière à dosettes (1200W à 1500W), un four micro-ondes standard (800W utiles soit environ 1200W consommés), un aspirateur traîneau (1400W), un sèche-cheveux (1600W à 1800W en position intermédiaire), un fer à repasser compact et n'importe quel outillage de bricolage (scie circulaire, meuleuse, perceuse à percussion)."

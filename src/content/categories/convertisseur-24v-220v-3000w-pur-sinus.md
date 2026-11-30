@@ -1,7 +1,7 @@
 ---
-titre_seo: "Convertisseur 24V 220V 3000W Pur Sinus : Puissance et Comparatif"
+titre_seo: "Comparatif Convertisseur 24V 220V 3000W Pur Sinus : Puissance et Comparatif"
 titre_h1: "Comparatif Convertisseurs 24V 220V 3000W Pur Sinus"
-description_seo: "Comparatif des meilleurs convertisseurs pur sinus 24V 220V 3000W (crête 6000W). Haute performance pour sites isolés, camions et ateliers mobiles."
+description_seo: "Comparatif des sélectionnés convertisseurs pur sinus 24V 220V 3000W (crête 6000W). Haute performance pour sites isolés, camions et ateliers mobiles."
 faq:
   - question: "Pourquoi préférer 3000W en 24V plutôt qu'en 12V ?"
     reponse: "En 12V, 3000W requiert près de 285A, ce qui exige des câbles de 70 à 95 mm² et des batteries surdimensionnées. En 24V, le courant n'est que de 140A. C'est le standard de fiabilité par excellence pour les installations autonomes fixes ou professionnelles."
