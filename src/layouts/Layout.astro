@@ -151,5 +151,73 @@ const siteName = "meilleur-convertisseur-pur-sinus.fr";
 				});
 			}
 		</script>
-	</body>
+	    <!-- SITE-FACTORY-TRACKER-START -->
+    <script is:inline>
+      (function () {
+        var ENDPOINT = 'https://affiliation-tracker.toditwp.workers.dev/e';
+        var host = location.hostname.replace(/^www\./, '').toLowerCase();
+        if (!host || host === 'localhost' || host === '127.0.0.1') return;
+
+        function send(payload) {
+          try {
+            var data = JSON.stringify(payload);
+            if (navigator.sendBeacon) {
+              navigator.sendBeacon(ENDPOINT, new Blob([data], { type: 'text/plain;charset=UTF-8' }));
+            } else {
+              fetch(ENDPOINT, { method: 'POST', body: data, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+            }
+          } catch (e) {}
+        }
+
+        function detectPos(el) {
+          var explicit = el.getAttribute('data-track-pos');
+          if (explicit) return explicit;
+          if (el.closest('#sticky-mobile-cta')) return 'sticky-mobile';
+          if (el.closest('table')) return 'tableau-comparatif';
+          if (el.closest('article')) return 'article-cta';
+          return 'bouton-amazon';
+        }
+
+        function extractAsin(href) {
+          var m = href && href.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/i);
+          return m ? m[1].toUpperCase() : '';
+        }
+
+        send({
+          t: 'pageview',
+          s: host,
+          p: location.pathname || '/',
+          r: document.referrer || ''
+        });
+
+        document.addEventListener('click', function (ev) {
+          var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+          if (!link) return;
+          var href = link.getAttribute('href') || '';
+          var rel = (link.getAttribute('rel') || '').toLowerCase();
+          var isAff = rel.indexOf('sponsored') !== -1 || /(?:amazon\.|amzn\.to)/i.test(href);
+          if (!isAff) return;
+
+          var title = link.getAttribute('data-track-title') || '';
+          if (!title) {
+            var card = link.closest('tr, article, section, div');
+            var h = card ? card.querySelector('h1, h2, h3, h4') : null;
+            title = (h ? h.textContent : document.title) || '';
+          }
+
+          send({
+            t: 'click',
+            s: host,
+            p: location.pathname || '/',
+            u: href,
+            a: extractAsin(href),
+            title: title.trim().slice(0, 180),
+            pos: detectPos(link),
+            r: document.referrer || ''
+          });
+        }, { capture: true, passive: true });
+      })();
+    </script>
+    <!-- SITE-FACTORY-TRACKER-END -->
+  </body>
 </html>
