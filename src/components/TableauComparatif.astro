@@ -84,6 +84,8 @@ const badgeSelection = "Top 3 Sélection";
               <td class="block md:table-cell py-3 md:py-4 px-2 md:px-4 text-left md:text-center">
                 <BoutonAmazon 
                   href={p.data.lien_affiliation}
+                  trackPos="tableau-comparatif"
+                  trackTitle={p.data.titre}
                   texte="Vérifier le stock"
                   sousTexte="Amazon.fr vérifié"
                   variant={isWinner ? "winner" : "compact"}

@@ -5,6 +5,8 @@ interface Props {
   sousTexte?: string;
   variant?: 'primary' | 'compact' | 'winner' | 'outline';
   class?: string;
+  trackPos?: string;
+  trackTitle?: string;
 }
 
 const { 
@@ -13,6 +15,9 @@ const {
   sousTexte,
   variant = 'primary',
   class: className = "" 
+,
+  trackPos = "bouton-amazon",
+  trackTitle = ""
 } = Astro.props;
 
 const baseStyles = "inline-flex flex-col items-center justify-center font-bold transition-all duration-200 text-center select-none active:scale-[0.98] group relative";
@@ -28,7 +33,9 @@ const variantStyles = {
 <a 
   href={href} 
   target="_blank" 
-  rel="sponsored nofollow noopener noreferrer" 
+  rel="sponsored nofollow noopener noreferrer"
+  data-track-pos={trackPos}
+  data-track-title={trackTitle || undefined} 
   class:list={[baseStyles, variantStyles[variant], className]}
 >
   <span class="inline-flex items-center gap-2">
