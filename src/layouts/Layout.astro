@@ -154,18 +154,170 @@ const siteName = "meilleur-convertisseur-pur-sinus.fr";
     <!-- SITE-FACTORY-TRACKER-START -->
     <script is:inline>
       (function () {
+        var FP_ENDPOINT = '/v1/m';
         var ENDPOINT = 'https://affiliation-tracker.toditwp.workers.dev/e';
+        var PIXEL_FB = 'https://affiliation-tracker.toditwp.workers.dev/p';
+        var Q_KEY = '_sfq_v2';
+        var FP_KEY = '_sf_fp_v2';
+        var REF_KEY = '_sf_ref_v2';
         var host = location.hostname.replace(/^www\./, '').toLowerCase();
         if (!host || host === 'localhost' || host === '127.0.0.1') return;
 
-        function send(payload) {
+        function uid() {
+          return Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+        }
+
+        function getFpMode() {
+          try { return sessionStorage.getItem(FP_KEY); } catch (e) { return null; }
+        }
+        function setFpMode(val) {
+          try { sessionStorage.setItem(FP_KEY, val); } catch (e) {}
+        }
+
+        function activePostEp() {
+          return getFpMode() === '0' ? ENDPOINT : FP_ENDPOINT;
+        }
+        function activePixelEp() {
+          return getFpMode() === '0' ? PIXEL_FB : FP_ENDPOINT;
+        }
+
+        function getSessionRef() {
+          try {
+            var stored = sessionStorage.getItem(REF_KEY);
+            if (stored) return stored;
+          } catch (e) {}
+          var src = '';
+          try {
+            var qs = new URLSearchParams(location.search);
+            var utmSrc = qs.get('utm_source');
+            var utmMed = qs.get('utm_medium');
+            if (utmSrc) src = 'utm:' + utmSrc + (utmMed ? '/' + utmMed : '');
+          } catch (e) {}
+          if (!src && document.referrer) {
+            try {
+              var rh = new URL(document.referrer).hostname.replace(/^www\./, '').toLowerCase();
+              if (rh && rh !== host) src = document.referrer;
+            } catch (e) {}
+          }
+          if (src) {
+            try { sessionStorage.setItem(REF_KEY, src.slice(0, 200)); } catch (e) {}
+          }
+          return src;
+        }
+
+        function toB64Url(str) {
+          try {
+            var bytes = new TextEncoder().encode(str);
+            var bin = '';
+            for (var i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+            return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+          } catch (e) {
+            return '';
+          }
+        }
+
+        function enqueue(payload) {
+          try {
+            var raw = localStorage.getItem(Q_KEY);
+            var list = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(list)) list = [];
+            var now = Math.floor(Date.now() / 1000);
+            list = list.filter(function (it) { return it && it.ts && (now - it.ts) < 86400; });
+            list.push(payload);
+            if (list.length > 20) list = list.slice(list.length - 20);
+            localStorage.setItem(Q_KEY, JSON.stringify(list));
+          } catch (e) {}
+        }
+
+        function sendPixel(payload) {
+          try {
+            var copy = Object.assign({}, payload, { tr: 'pixel' });
+            var b64 = toB64Url(JSON.stringify(copy));
+            if (b64 && b64.length < 3500) {
+              var img = new Image();
+              img.src = activePixelEp() + '?d=' + encodeURIComponent(b64);
+            }
+          } catch (e) {}
+        }
+
+        function sendFetch(ep, payload, onFail, check404) {
           try {
             var data = JSON.stringify(payload);
-            if (navigator.sendBeacon) {
-              navigator.sendBeacon(ENDPOINT, new Blob([data], { type: 'text/plain;charset=UTF-8' }));
-            } else {
-              fetch(ENDPOINT, { method: 'POST', body: data, keepalive: true, headers: { 'Content-Type': 'text/plain' } }).catch(function () {});
+            fetch(ep, {
+              method: 'POST',
+              body: data,
+              keepalive: true,
+              mode: ep === FP_ENDPOINT ? 'same-origin' : 'cors',
+              credentials: 'omit',
+              headers: { 'Content-Type': 'text/plain;charset=UTF-8' }
+            }).then(function (res) {
+              if (check404 && (res.status === 404 || res.status === 405)) {
+                setFpMode('0');
+                sendFetch(ENDPOINT, payload, onFail, false);
+                return;
+              }
+              if (check404 && res.status >= 200 && res.status < 300) {
+                setFpMode('1');
+              }
+              if (res.status >= 500 && onFail) onFail();
+            }).catch(function () {
+              if (onFail) onFail();
+            });
+          } catch (e) {
+            if (onFail) onFail();
+          }
+        }
+
+        function sendEvent(payload, isNavClick) {
+          payload.id = payload.id || uid();
+          payload.ts = payload.ts || Math.floor(Date.now() / 1000);
+          payload.sr = payload.sr || getSessionRef();
+          if (navigator.webdriver) payload.wd = 1;
+
+          var fpMode = getFpMode();
+          // Sur le 1er pageview de la session, on sonde /v1/m via fetch pour auto-détecter Cloudflare Pages
+          if (!isNavClick && fpMode === null) {
+            payload.tr = 'fetch';
+            sendFetch(FP_ENDPOINT, payload, function () {
+              enqueue(payload);
+              sendPixel(payload);
+            }, true);
+            return;
+          }
+
+          var ep = activePostEp();
+          var sent = false;
+          if (navigator.sendBeacon) {
+            try {
+              payload.tr = payload.tr || 'beacon';
+              sent = navigator.sendBeacon(ep, new Blob([JSON.stringify(payload)], { type: 'text/plain;charset=UTF-8' }));
+            } catch (e) {
+              sent = false;
             }
+          }
+          if (!sent) {
+            payload.tr = 'fetch';
+            sendFetch(ep, payload, function () {
+              enqueue(payload);
+              sendPixel(payload);
+            }, ep === FP_ENDPOINT && fpMode === null);
+          }
+        }
+
+        function flushQueue() {
+          try {
+            var raw = localStorage.getItem(Q_KEY);
+            if (!raw) return;
+            var list = JSON.parse(raw);
+            if (!Array.isArray(list) || !list.length) return;
+            localStorage.removeItem(Q_KEY);
+            var now = Math.floor(Date.now() / 1000);
+            var ep = activePostEp();
+            list.forEach(function (item) {
+              if (!item || !item.ts || (now - item.ts) >= 86400) return;
+              item.tr = 'retry';
+              sendFetch(ep, item, function () { enqueue(item); }, false);
+            });
           } catch (e) {}
         }
 
@@ -178,25 +330,48 @@ const siteName = "meilleur-convertisseur-pur-sinus.fr";
           return 'bouton-amazon';
         }
 
-        function extractAsin(href) {
-          var m = href && href.match(/\/(?:dp|gp\/product|gp\/aw\/d)\/([A-Z0-9]{10})/i);
+        function extractAsin(el, href) {
+          var explicit = el.getAttribute('data-asin');
+          if (explicit) return explicit.toUpperCase();
+          var m = href && href.match(/\/(?:dp|gp\/product|gp\/aw\/d|exec\/obidos\/ASIN)\/([A-Z0-9]{10})/i);
           return m ? m[1].toUpperCase() : '';
         }
 
-        send({
-          t: 'pageview',
-          s: host,
-          p: location.pathname || '/',
-          r: document.referrer || ''
-        });
+        function trackPageview() {
+          sendEvent({
+            t: 'pageview',
+            s: host,
+            p: location.pathname || '/',
+            r: document.referrer || ''
+          }, false);
+          setTimeout(flushQueue, 350);
+        }
 
-        document.addEventListener('click', function (ev) {
+        if (document.visibilityState === 'prerender') {
+          document.addEventListener('prerenderingchange', trackPageview, { once: true });
+        } else {
+          trackPageview();
+        }
+
+        var lastClickKey = '';
+        var lastClickAt = 0;
+
+        function handleLinkInteraction(ev) {
+          if (ev.type === 'auxclick' && ev.button !== 1) return;
           var link = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
           if (!link) return;
           var href = link.getAttribute('href') || '';
           var rel = (link.getAttribute('rel') || '').toLowerCase();
           var isAff = rel.indexOf('sponsored') !== -1 || /(?:amazon\.|amzn\.to)/i.test(href);
           if (!isAff) return;
+
+          var asin = extractAsin(link, href);
+          var pos = detectPos(link);
+          var key = (asin || href) + '|' + pos;
+          var nowMs = Date.now();
+          if (key === lastClickKey && (nowMs - lastClickAt) < 1500) return;
+          lastClickKey = key;
+          lastClickAt = nowMs;
 
           var title = link.getAttribute('data-track-title') || '';
           if (!title) {
@@ -205,17 +380,20 @@ const siteName = "meilleur-convertisseur-pur-sinus.fr";
             title = (h ? h.textContent : document.title) || '';
           }
 
-          send({
+          sendEvent({
             t: 'click',
             s: host,
             p: location.pathname || '/',
             u: href,
-            a: extractAsin(href),
+            a: asin,
             title: title.trim().slice(0, 180),
-            pos: detectPos(link),
+            pos: pos,
             r: document.referrer || ''
-          });
-        }, { capture: true, passive: true });
+          }, true);
+        }
+
+        document.addEventListener('click', handleLinkInteraction, { capture: true, passive: true });
+        document.addEventListener('auxclick', handleLinkInteraction, { capture: true, passive: true });
       })();
     </script>
     <!-- SITE-FACTORY-TRACKER-END -->
